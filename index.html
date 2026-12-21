@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPIc IH 쉐도잉 스튜디오</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 사이드바 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">OPIc IH</div>
+        <h1>쉐도잉 스튜디오</h1>
+        <p class="brand-sub">동계 8주 2트랙 · 4대 만능 클러스터</p>
+      </div>
+
+      <!-- 40분 타이머 -->
+      <div class="timer-card">
+        <div class="timer-header">
+          <span class="timer-label">일일 40분 쉐도잉 타이머</span>
+          <span id="todayProgress" class="progress-pill">0 / 14 완료</span>
+        </div>
+        <div id="timerDisplay" class="timer-display">40:00</div>
+        <div class="timer-actions">
+          <button id="timerToggleBtn" class="btn btn-primary btn-sm">시작</button>
+          <button id="timerResetBtn" class="btn btn-ghost btn-sm">초기화</button>
+        </div>
+      </div>
+
+      <!-- 개인화 변수 -->
+      <div class="profile-box">
+        <div class="profile-field">
+          <label for="userNameInput">영어 이름</label>
+          <input id="userNameInput" type="text" placeholder="예: Minseok" />
+        </div>
+        <div class="profile-field">
+          <label for="livePeriodInput">자취 기간</label>
+          <input id="livePeriodInput" type="text" placeholder="예: two years" />
+        </div>
+      </div>
+
+      <!-- 클러스터 및 스크립트 목록 -->
+      <nav id="clusterNav" class="cluster-nav"></nav>
+
+      <!-- IH 치트키 -->
+      <div class="cheat-box">
+        <div class="cheat-title">IH 치트키 필러</div>
+        <div id="cheatChips" class="cheat-chips"></div>
+      </div>
+    </aside>
+
+    <!-- 메인 스튜디오 -->
+    <main class="main-stage">
+      <!-- 상단 컨트롤 바 -->
+      <header class="studio-header">
+        <div class="script-meta">
+          <span id="scriptClusterTag" class="tag">필수 주제</span>
+          <span id="scriptTypeTag" class="tag tag-muted">묘사</span>
+          <h2 id="scriptTitle">Q1. 자기소개</h2>
+          <p id="scriptTip" class="script-tip"></p>
+        </div>
+        <div class="header-actions">
+          <button id="markDoneBtn" class="btn btn-outline">오늘 완료 체크</button>
+        </div>
+      </header>
+
+      <!-- 돌려막기 스위치 (있을 때만 표시) -->
+      <section id="switchBar" class="switch-bar hidden">
+        <span class="switch-label">돌려막기 스위치 (1문장 교체):</span>
+        <div id="switchButtons" class="switch-buttons"></div>
+      </section>
+
+      <!-- 음성 & 쉐도잉 컨트롤 패널 -->
+      <section class="control-deck">
+        <div class="deck-row">
+          <div class="playback-group">
+            <button id="playAllBtn" class="btn btn-primary">전체 재생</button>
+            <button id="shadowModeBtn" class="btn btn-accent">쉐도잉 모드 (듣고 따라 말하기)</button>
+            <button id="stopBtn" class="btn btn-ghost">정지</button>
+          </div>
+
+          <div class="voice-group">
+            <label class="control-item">
+              <span>원어민 음성</span>
+              <select id="voiceSelect"></select>
+            </label>
+            <label class="control-item">
+              <span>속도 <strong id="rateValue">0.95x</strong></span>
+              <input id="rateSlider" type="range" min="0.65" max="1.25" step="0.05" value="0.95" />
+            </label>
+          </div>
+        </div>
+
+        <div class="deck-row deck-secondary">
+          <div class="mode-toggles">
+            <label class="toggle-chip">
+              <input id="highlightToggle" type="checkbox" checked />
+              <span>필러·과거시제 강조</span>
+            </label>
+            <label class="toggle-chip">
+              <input id="repeatSentenceToggle" type="checkbox" />
+              <span>한 문장 반복</span>
+            </label>
+            <div class="blind-segmented" role="group" aria-label="암기 가림 모드">
+              <button class="seg-btn active" data-blind="off">전체 보기</button>
+              <button class="seg-btn" data-blind="partial">빈칸 연습</button>
+              <button class="seg-btn" data-blind="strict">필러만 보기</button>
+            </div>
+          </div>
+
+          <!-- 내 음성 녹음 비교 -->
+          <div class="recorder-group">
+            <button id="recordBtn" class="btn btn-record">내 쉐도잉 녹음</button>
+            <audio id="recordedAudio" controls class="recorded-audio hidden"></audio>
+          </div>
+        </div>
+
+        <!-- 쉐도잉 상태 배너 -->
+        <div id="shadowStatus" class="shadow-status hidden">
+          <div class="status-text">
+            <span id="shadowPhaseBadge" class="phase-badge">원어민 듣기</span>
+            <span id="shadowStatusMsg">문장을 잘 듣고 억양을 따라 말해보세요.</span>
+          </div>
+          <div class="shadow-progress-track">
+            <div id="shadowProgressBar" class="shadow-progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스크립트 문장 카드 리스트 -->
+      <section id="sentenceList" class="sentence-list"></section>
+
+      <!-- 단축키 안내 -->
+      <footer class="shortcut-bar">
+        <span>단축키: <kbd>Space</kbd> 재생/정지</span>
+        <span><kbd>R</kbd> 현재 문장 다시 듣기</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> 이전/다음 문장</span>
+        <span><kbd>M</kbd> 내 음성 녹음</span>
+        <span>문장을 클릭하면 해당 문장만 원어민 음성으로 바로 재생됩니다.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="scripts-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
