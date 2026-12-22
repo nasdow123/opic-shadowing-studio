@@ -8,6 +8,7 @@
     voices: [],
     selectedVoiceName: localStorage.getItem("opic_voice") || "",
     rate: parseFloat(localStorage.getItem("opic_rate") || "0.95"),
+    showKorean: localStorage.getItem("opic_show_ko") !== "false",
     highlight: true,
     repeatSentence: false,
     blindMode: "off", // off | partial | strict
@@ -42,6 +43,7 @@
     scriptTypeTag: document.getElementById("scriptTypeTag"),
     scriptTitle: document.getElementById("scriptTitle"),
     scriptTip: document.getElementById("scriptTip"),
+    scriptFlow: document.getElementById("scriptFlow"),
     markDoneBtn: document.getElementById("markDoneBtn"),
     switchBar: document.getElementById("switchBar"),
     switchButtons: document.getElementById("switchButtons"),
@@ -51,6 +53,7 @@
     voiceSelect: document.getElementById("voiceSelect"),
     rateSlider: document.getElementById("rateSlider"),
     rateValue: document.getElementById("rateValue"),
+    showKoreanToggle: document.getElementById("showKoreanToggle"),
     highlightToggle: document.getElementById("highlightToggle"),
     repeatSentenceToggle: document.getElementById("repeatSentenceToggle"),
     blindBtns: document.querySelectorAll(".seg-btn"),
@@ -91,6 +94,25 @@
 
   function getResolvedSentences() {
     return getCurrentScript().sentences.map(resolveSentence);
+  }
+
+  function resolveKorean(raw) {
+    if (!raw) return "";
+    const script = getCurrentScript();
+    let text = raw
+      .replace(/\{NAME\}/g, state.userName.trim() || "Minseok")
+      .replace(/\{PERIOD\}/g, state.livePeriod.trim() || "2년");
+    if (text.includes("{SWITCH}") && script.switches && script.switches.length > 0) {
+      const sw = script.switches[state.currentSwitchIdx] || script.switches[0];
+      text = text.replace("{SWITCH}", sw.ko || sw.text);
+    }
+    return text;
+  }
+
+  function getResolvedKorean() {
+    const script = getCurrentScript();
+    if (!script.ko) return [];
+    return script.ko.map(resolveKorean);
   }
 
   // 원어민 영어 음성 목록 로드 (Natural / Online / US English 우선)
@@ -370,6 +392,8 @@
     el.scriptTypeTag.textContent = script.type;
     el.scriptTitle.textContent = script.title;
     el.scriptTip.textContent = script.tip || "";
+    el.scriptFlow.textContent = script.flow ? `답변 뼈대: ${script.flow}` : "";
+    el.scriptFlow.classList.toggle("hidden", !script.flow);
 
     const isDone = Boolean(state.doneMap[script.id]);
     el.markDoneBtn.textContent = isDone ? "오늘 완료됨" : "오늘 완료 체크";
@@ -396,13 +420,21 @@
 
     // 문장 카드
     const sentences = getResolvedSentences();
+    const koList = getResolvedKorean();
     el.sentenceList.innerHTML = "";
     sentences.forEach((text, idx) => {
+      const koText = koList[idx] || "";
+      const koHTML = (state.showKorean && koText)
+        ? `<div class="sentence-ko">${escapeHTML(koText)}</div>`
+        : "";
       const card = document.createElement("div");
       card.className = "sentence-card";
       card.innerHTML = `
         <div class="sentence-num">${idx + 1}</div>
-        <div class="sentence-text">${formatSentenceHTML(text)}</div>
+        <div class="sentence-body">
+          <div class="sentence-text">${formatSentenceHTML(text)}</div>
+          ${koHTML}
+        </div>
         <div class="sentence-actions">
           <button class="icon-btn" title="이 문장만 듣기">듣기</button>
           <button class="icon-btn shadow-from-btn" title="이 문장부터 쉐도잉">쉐도잉</button>
@@ -515,6 +547,13 @@
     state.rate = parseFloat(e.target.value);
     el.rateValue.textContent = `${state.rate.toFixed(2)}x`;
     localStorage.setItem("opic_rate", String(state.rate));
+  };
+
+  el.showKoreanToggle.checked = state.showKorean;
+  el.showKoreanToggle.onchange = (e) => {
+    state.showKorean = e.target.checked;
+    localStorage.setItem("opic_show_ko", String(state.showKorean));
+    renderMain();
   };
 
   el.highlightToggle.onchange = (e) => {
