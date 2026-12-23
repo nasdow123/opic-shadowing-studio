@@ -1,4 +1,4 @@
-// 오픽 IH 서베이 및 만능 스크립트 데이터 (Obsidian Vault 동기화)
+// 오픽 IH 서베이 및 만능 스크립트 데이터 (v2: 100% 실제 경험 리라이트 · Obsidian Vault 동기화)
 const OPIC_CHEAT_KEYS = {
   intro: [
     "Well, to be honest...",
@@ -8,8 +8,8 @@ const OPIC_CHEAT_KEYS = {
   transition: [
     "On top of that,",
     "Speaking of which,",
-    "You know what's funny?",
-    "You know what happened?"
+    "You know what I found?",
+    "You know what the best part was?"
   ],
   closing: [
     "Long story short,",
@@ -21,18 +21,17 @@ const OPIC_CHEAT_KEYS = {
 const OPIC_FILLERS = [
   "Well, to be honest,", "To be honest,", "Honestly,", "Actually,", "Well,",
   "Even though", "My favorite thing", "Overall,", "you know", "You know,",
-  "Usually,", "However,", "You know what happened?", "You know what's crazy?",
-  "Long story short,", "All in all,", "Back in the day,", "Ever since then,",
-  "Surprisingly,", "That's why", "Once I get", "Later in the evening,",
+  "Usually,", "However,", "You know what I found?", "You know what's crazy?",
+  "You know what the best part was?", "Long story short,", "All in all,",
+  "Back in the day,", "Once I wake up,", "Whenever I go there,",
   "On top of that,", "Speaking of which,", "So yeah,"
 ];
 
 const OPIC_PAST_VERBS = [
-  "was", "were", "wanted", "pushed", "went", "started", "began", "kept",
-  "felt", "melted", "ended up", "realized", "used to", "worked out",
-  "stayed up", "ate", "decided", "dropped", "vibrated", "rolled", "sat",
-  "walked", "got", "screamed", "lost", "ordered", "arrived", "tried",
-  "had", "took", "ran", "followed"
+  "was", "were", "weighed", "felt", "decided", "started", "wanted", "kept",
+  "ended up", "saw", "used to", "ate", "stayed up", "went", "looked",
+  "walked into", "tried", "fit", "didn't", "bought", "drank", "swam",
+  "laid", "lay", "watched", "followed"
 ];
 
 const OPIC_CLUSTERS = [
@@ -47,14 +46,14 @@ const OPIC_CLUSTERS = [
         title: "Q1. 자기소개",
         type: "자기소개 · 30~40초",
         tip: "답변 중 'I'm a college student' 언급 금지 (서베이: 학생 아님)",
-        flow: "인사 → 이름/나이 → 천안 자취 → 성격 → 취미(운동·음악·카페·영화) → 시작 멘트",
+        flow: "인사 → 이름/나이 → 천안 원룸 자취 → 성격 → 취미(헬스·음악·카페) → 집콕(유튜브·주식) → 시작 멘트",
         sentences: [
           "Hi Eva! Nice to meet you. Let me briefly introduce myself.",
           "My name is {NAME}, and I'm in my early twenties.",
           "Currently, I live alone in a small studio apartment in Cheonan.",
           "To be honest, I'm a pretty active and goal-oriented person.",
-          "In my free time, I really enjoy working out at the gym, jogging at a nearby park, and listening to music to relieve stress.",
-          "Sometimes, I just chill at a cozy cafe or watch movies at home.",
+          "In my free time, I really enjoy working out at the gym, listening to good music, and chilling at a quiet cafe.",
+          "Sometimes, I just stay home, watch YouTube, and check my stocks.",
           "I'm excited to take this test today. Let's get started!"
         ],
         ko: [
@@ -62,38 +61,36 @@ const OPIC_CLUSTERS = [
           "제 이름은 {NAME}이고, 20대 초반입니다.",
           "지금은 천안에 있는 작은 원룸에서 혼자 살고 있어요.",
           "솔직히 저는 꽤 활동적이고 목표 지향적인 편이에요.",
-          "여가 시간에는 헬스장에서 운동하거나 근처 공원에서 조깅하고, 스트레스 풀려고 음악 듣는 걸 정말 좋아해요.",
-          "가끔은 아늑한 카페에서 쉬거나 집에서 영화를 보기도 합니다.",
+          "여가 시간에는 헬스장에서 운동하고, 좋은 음악 듣고, 조용한 카페에서 쉬는 걸 정말 좋아해요.",
+          "가끔은 그냥 집에서 유튜브 보고 주식도 체크해요.",
           "오늘 시험을 보게 돼서 기대돼요. 시작해 볼까요!"
         ]
       },
       {
         id: "q-home",
         title: "필수. 집(자취방) 묘사",
-        type: "묘사 · 약 1분 10초",
-        tip: "공간 구조 → 가장 좋아하는 요소(큰 창문) → 편의성 → 한 줄 요약",
-        flow: "도입 → 원룸/거주기간 → 전체 만족 → 공간 구조(주방·침대·책상) → 최애 요소(큰 창문) → 주변 편의성 → 마무리",
+        type: "묘사 · 약 1분",
+        tip: "데스크탑 PC + 장점(수납공간 많음) + 단점(화장실 환기 아쉬움) = 진짜 내 방 느낌 100%!",
+        flow: "도입 → 원룸/거주기간 → 공간 구조(주방·침대·데스크탑 PC 책상) → 장점(수납공간 많음) → 단점(화장실 환기) → 마무리",
         sentences: [
           "Well, let me tell you about my place.",
-          "I live alone in a cozy one-room studio apartment in Cheonan, and I've been living here for about {PERIOD}.",
-          "Even though it's not super spacious, I really love it because it has everything I need.",
-          "As soon as you walk in, there's a small kitchen area on the side, and right next to it is my main living space.",
-          "I have a comfy bed, a big desk with my laptop where I spend most of my time, and a small wardrobe.",
-          "My favorite thing about my room is the big window.",
-          "A lot of natural sunlight comes in during the afternoon, which makes the room feel really bright and warm.",
-          "Plus, it's super close to a convenience store and my gym, so it's really convenient.",
-          "Overall, it's a little compact, you know, but it's my own private sanctuary where I can totally relax and focus."
+          "I live alone in a cozy studio apartment in Cheonan, and I've been living here for about {PERIOD}.",
+          "As soon as you walk in, there's a small kitchen area on the side, and right next to it is my main room.",
+          "I have a comfy bed and a big desk with my desktop PC, where I spend most of my time.",
+          "My favorite thing about my room is that it has a lot of storage space.",
+          "Even though it's a one-room studio, I can store all my clothes and stuff neatly, so the room never looks messy.",
+          "However, if I had to pick one downside, the bathroom doesn't have great ventilation, so it stays a bit humid after a shower.",
+          "Overall, it's not huge, you know, but it's super convenient and it's my own cozy space where I can totally relax."
         ],
         ko: [
           "음, 제가 사는 집에 대해 얘기해 드릴게요.",
           "저는 천안의 아늑한 원룸에서 혼자 살고 있고, 여기서 산 지 {PERIOD} 정도 됐어요.",
-          "아주 넓지는 않지만 필요한 게 다 있어서 정말 마음에 들어요.",
-          "현관에 들어서자마자 옆에 작은 주방 공간이 있고, 바로 옆이 제가 주로 지내는 생활 공간이에요.",
-          "편안한 침대랑, 제가 대부분 시간을 보내는 노트북이 놓인 큰 책상, 그리고 작은 옷장이 있어요.",
-          "제 방에서 가장 마음에 드는 건 큰 창문이에요.",
-          "오후에 자연광이 많이 들어와서 방이 정말 밝고 따뜻하게 느껴지거든요.",
-          "게다가 편의점이랑 헬스장이 바로 가까워서 정말 편리해요.",
-          "전반적으로 조금 아담하긴 하지만, 제가 완전히 쉬고 집중할 수 있는 저만의 아지트 같은 공간이에요."
+          "현관에 들어서자마자 옆에 작은 주방 공간이 있고, 바로 옆이 제 메인 방이에요.",
+          "편안한 침대랑, 제가 대부분 시간을 보내는 데스크탑 PC가 놓인 큰 책상이 있어요.",
+          "제 방에서 가장 마음에 드는 건 수납공간이 정말 많다는 거예요.",
+          "원룸이긴 하지만 옷이랑 물건들을 깔끔하게 다 수납할 수 있어서 방이 지저분해 보이지 않거든요.",
+          "다만 아쉬운 점을 하나 꼽자면, 화장실 환기가 잘 안 돼서 샤워하고 나면 좀 습한 편이에요.",
+          "전반적으로 넓진 않지만 정말 편리하고, 제가 편하게 쉴 수 있는 아늑한 저만의 공간이에요."
         ]
       }
     ]
@@ -106,116 +103,94 @@ const OPIC_CLUSTERS = [
     scripts: [
       {
         id: "a1-routine",
-        title: "A-1. 묘사 & 루틴",
+        title: "A-1. 묘사 & 루틴 (웨이트 + 천국의 계단)",
         type: "Description / Routine",
-        tip: "첫 1문장(돌려막기 스위치)만 문제에 맞게 교체!",
-        flow: "주제 스위치(1문장) → 빈도/시간대 → 준비(이어폰·준비운동) → 헬스 루틴 → 공원 묘사 → 스트레스 해소 마무리",
+        tip: "첫 1문장 스위치만 교체! 조깅 안 하고 헬스장+천국의 계단 위주라는 실제 습관 그대로!",
+        flow: "주제 스위치(1문장) → 주 3~4회 상·하체 분할 → 기록 보며 +1개 도전 → 마무리 천국의 계단 15~20분 → 스트레스 해소 마무리",
         switches: [
           {
-            label: "공원 문제",
-            text: "My favorite park is a small neighborhood park just five minutes from my place.",
-            ko: "제가 가장 좋아하는 공원은 집에서 딱 5분 거리에 있는 작은 동네 공원이에요."
-          },
-          {
-            label: "걷기/조깅 문제",
-            text: "Whenever I need to clear my head, I go for a walk or a jog at a park near my place.",
-            ko: "머리를 식히고 싶을 때마다 저는 집 근처 공원에 가서 걷거나 조깅을 해요."
-          },
-          {
             label: "헬스 문제",
-            text: "I usually work out at a local gym near my place, and right before or after that, I like to jog at the nearby park.",
-            ko: "저는 보통 집 근처 헬스장에서 운동하고, 그 직전이나 직후에 근처 공원에서 조깅하는 걸 좋아해요."
+            text: "I usually work out at a local gym near my place about three or four times a week.",
+            ko: "저는 보통 일주일에 서너 번 집 근처 헬스장에서 운동해요."
+          },
+          {
+            label: "걷기/공원 문제",
+            text: "Honestly, I spend most of my workout time at the gym, but whenever I want some fresh air, I like taking a walk at a nearby park.",
+            ko: "솔직히 운동 시간 대부분은 헬스장에서 보내지만, 바깥 바람 쐬고 싶을 땐 근처 공원을 산책하는 걸 좋아해요."
+          },
+          {
+            label: "조깅 문제",
+            text: "To be honest, I don't really jog outside—I prefer doing cardio indoors at the gym, like the StairMaster, and just walking when I'm at a park.",
+            ko: "솔직히 밖에서 조깅은 잘 안 하고, 헬스장 실내에서 천국의 계단 같은 유산소를 하거나 공원에선 그냥 걷는 걸 선호해요."
           }
         ],
         sentences: [
           "{SWITCH}",
-          "Usually, I go there about three or four times a week, mostly in the late afternoon.",
-          "First, I put on my wireless earbuds, turn on my favorite upbeat playlist, and do a quick warm-up.",
-          "If it's a gym day, I focus on weight training for about an hour—like bench presses and pull-ups—to build muscle and stay lean.",
-          "And when I'm at the park, I love walking or jogging along the tree-lined trail.",
-          "There are always lots of people walking their dogs or families hanging out, so the vibe is super peaceful and refreshing.",
-          "To be honest, sitting at my desk all day can get really stressful.",
-          "So sweating it out like this is literally the best way for me to recharge my energy and stay in shape."
+          "Usually, I split my workouts into upper and lower body days.",
+          "When I do weight training, I always track my records and try to do just one more rep or lift a little heavier than last time.",
+          "After lifting weights, I usually do cardio on the StairMaster for about fifteen to twenty minutes.",
+          "It's super tough, and I sweat a lot, you know, but it feels amazing afterward!",
+          "To be honest, working out like this is the best way for me to clear my head and stay in shape."
         ],
         ko: [
           "{SWITCH}",
-          "보통 일주일에 서너 번, 주로 늦은 오후에 가요.",
-          "먼저 무선 이어폰을 끼고 좋아하는 신나는 플레이리스트를 켠 다음 가볍게 몸을 풀어요.",
-          "헬스장 가는 날에는 근육을 키우고 몸매를 유지하려고 벤치프레스나 턱걸이 같은 웨이트 트레이닝을 한 시간 정도 집중해서 해요.",
-          "그리고 공원에 있을 때는 가로수 산책로를 따라 걷거나 조깅하는 걸 좋아해요.",
-          "강아지를 산책시키는 사람들이나 가족들이 항상 많아서 분위기가 정말 평화롭고 상쾌하거든요.",
-          "솔직히 하루 종일 책상에 앉아 있으면 스트레스가 꽤 쌓이잖아요.",
-          "그래서 이렇게 땀을 빼는 게 에너지를 재충전하고 건강을 유지하는 최고의 방법이에요."
+          "보통 상체 날과 하체 날로 나눠서 운동해요.",
+          "웨이트 트레이닝을 할 때는 항상 기록을 체크하면서 지난번보다 딱 한 개라도 더 하거나 조금 더 무겁게 들려고 노력해요.",
+          "웨이트가 끝나면 보통 천국의 계단으로 15~20분 정도 유산소를 타요.",
+          "엄청 힘들고 땀도 많이 나지만, 끝내고 나면 기분이 정말 최고거든요!",
+          "솔직히 이렇게 운동하는 게 머리도 식히고 몸매도 관리하는 최고의 방법이에요."
         ]
       },
       {
         id: "a2-past",
-        title: "A-2. 기억에 남는 과거 경험",
+        title: "A-2. 기억에 남는 과거 경험 (15kg 대감량 썰)",
         type: "Past Story · 과거 시제 핵심",
-        tip: "공원·걷기·조깅·헬스 4개 주제 100% 재사용 (컨디션 최악이던 날 억지로 나갔다가 역대급 개운했던 썰)",
-        flow: "과거 도입 → 최악 컨디션 → 침대에 눕고 싶음 → 억지로 나감(스위치) → 반전(이슬비·러너스 하이) → 깨달음 마무리",
-        switches: [
-          {
-            label: "공원/조깅 버전",
-            text: "However, I pushed myself to put on my sneakers and went to the park anyway.",
-            ko: "그래도 마음을 다잡고 운동화를 신은 뒤 결국 공원에 나갔어요."
-          },
-          {
-            label: "헬스장 버전",
-            text: "However, I pushed myself to put on my sneakers and went to the gym anyway.",
-            ko: "그래도 마음을 다잡고 운동화를 신은 뒤 결국 헬스장에 갔어요."
-          }
-        ],
+        tip: "100% 실제 스토리! 90kg대 → 15kg 이상 감량 성공 썰로 공원·걷기·조깅·헬스 전부 돌파",
+        flow: "작년 회상 → 90kg 넘고 늘 피곤 → 결심·헬스장+식단 시작 → 초반 포기 위기 → 웨이트·천국의 계단·+1개 지속 → 15kg 감량·인바디 뿌듯 마무리",
         sentences: [
-          "Actually, I have a really memorable experience from a few months ago.",
-          "At that time, I was super stressed out and exhausted, so I honestly didn't feel like going out at all.",
-          "I just wanted to lie in bed and scroll on my phone.",
-          "{SWITCH}",
-          "You know what happened? Right when I started working out, it began to drizzle a little bit—and the air was surprisingly cool and fresh.",
-          "Instead of stopping, I just kept going with my music blasting in my ears.",
-          "About thirty minutes in, I felt this amazing rush of energy—like a runner's high! All my stress just melted away.",
-          "Long story short, I ended up having one of the best workouts of my life.",
-          "After that day, I realized that the hardest part is just getting out the door.",
-          "All in all, it was a total game-changer for my routine."
+          "Actually, I have a really memorable fitness experience from last year.",
+          "Back then, I weighed over ninety kilograms and felt tired all the time.",
+          "One day, I decided to change my life, so I started hitting the gym consistently and eating cleaner.",
+          "At first, it was super hard. I wanted to give up so many times, especially when I was tired after a long day.",
+          "However, I kept going—lifting weights, riding the StairMaster, and pushing myself to do one more rep every single week.",
+          "Long story short, I ended up losing over fifteen kilograms!",
+          "When I saw the numbers drop on the InBody machine, I felt so proud of myself.",
+          "All in all, it was a total game-changer for my confidence."
         ],
         ko: [
-          "사실 몇 달 전에 정말 기억에 남는 경험이 하나 있어요.",
-          "그때 제가 스트레스를 너무 많이 받고 지쳐 있어서, 솔직히 밖에 나갈 기분이 전혀 아니었거든요.",
-          "그냥 침대에 누워서 휴대폰만 보고 싶었어요.",
-          "{SWITCH}",
-          "그런데 무슨 일이 있었는지 아세요? 운동을 막 시작하자마자 이슬비가 살짝 내리기 시작했는데, 공기가 의외로 시원하고 상쾌한 거예요.",
-          "멈추지 않고 귀에 음악을 크게 틀어둔 채 계속 했어요.",
-          "30분쯤 지나니까 러너스 하이처럼 엄청난 에너지가 확 밀려오더라고요! 스트레스가 싹 녹아내렸어요.",
-          "짧게 말하면, 제 인생 최고의 운동 중 하나가 됐죠.",
-          "그날 이후로 제일 어려운 건 그저 현관문을 나서는 것뿐이라는 걸 깨달았어요.",
-          "결론적으로 제 운동 루틴을 완전히 바꿔놓은 계기였어요."
+          "사실 작년에 운동하면서 정말 기억에 남는 경험이 있어요.",
+          "그때 제가 몸무게가 90kg이 넘었고 늘 피곤했거든요.",
+          "어느 날 삶을 바꿔보기로 결심해서 꾸준히 헬스장에 다니고 식단도 깔끔하게 먹기 시작했어요.",
+          "처음엔 진짜 힘들었어요. 긴 하루 끝에 피곤할 때마다 포기하고 싶었던 적이 너무 많았죠.",
+          "그래도 멈추지 않고 웨이트 하고, 천국의 계단 타고, 매주 한 개씩 더 해보려고 밀어붙였어요.",
+          "짧게 말하면, 결국 15kg 넘게 감량에 성공했어요!",
+          "인바디 기계에서 숫자가 뚝 떨어진 걸 봤을 때 제 자신이 정말 뿌듯했어요.",
+          "결론적으로 제 자신감을 완전히 바꿔놓은 경험이었어요."
         ]
       },
       {
         id: "a3-compare",
         title: "A-3. 과거 vs 현재 변화",
         type: "Comparison · used to 활용",
-        tip: "Back in the day + used to 패턴으로 과거-현재 대비를 또렷하게!",
-        flow: "변화 선언 → 과거(운동 안 함·야식·피곤) → 전환(However) → 현재(루틴·식단·기록) → 달라진 컨디션 마무리",
+        tip: "과거(90kg대·운동 X) vs 현재(주 3~4회·천국의 계단·기록 갱신)",
+        flow: "변화 선언 → 과거(운동 X·90kg 넘음·무기력) → 전환(However) → 현재(주 3~4회·천국의 계단·폰 기록 갱신) → 건강·자신감 마무리",
         sentences: [
           "Well, my exercise habits have changed a lot compared to the past.",
-          "Back in the day, I used to be a total couch potato.",
-          "I barely worked out, stayed up super late, and ate a lot of junk food.",
-          "Because of that, I used to feel tired all the time and couldn't focus well.",
+          "Back in the day, I used to barely exercise at all.",
+          "I ate whatever I wanted, stayed up late, and my weight went up over ninety kilograms.",
+          "Because of that, I used to have zero energy.",
           "However, things are totally different now.",
-          "Recently, I decided to take my health seriously, so I started following a strict workout routine and eating cleaner.",
-          "Now I hit the gym and jog at the park regularly, and I even track my progress.",
-          "To be honest, I feel way more energetic and confident than before. I'm really proud of how consistent I've become!"
+          "I hit the gym three or four times a week, do weight training and the StairMaster, and even track every single set on my phone to beat my previous records.",
+          "To be honest, I feel way healthier and more energetic than before. I'm really proud of how consistent I've become!"
         ],
         ko: [
           "음, 제 운동 습관은 예전과 비교해서 정말 많이 바뀌었어요.",
-          "예전에는 완전히 집에만 누워 있는 스타일이었거든요.",
-          "운동은 거의 안 하고, 엄청 늦게 자고, 정크푸드를 많이 먹었어요.",
-          "그래서 늘 피곤했고 집중도 잘 안 됐어요.",
+          "예전에는 운동을 거의 안 했거든요.",
+          "먹고 싶은 대로 먹고 늦게 자고 해서 몸무게가 90kg이 넘게 쪘었어요.",
+          "그래서 늘 에너지가 바닥이었죠.",
           "하지만 지금은 완전히 달라졌어요.",
-          "최근에 건강을 제대로 챙기기로 결심해서, 규칙적인 운동 루틴을 따르고 식단도 깔끔하게 먹기 시작했어요.",
-          "이제는 헬스장도 가고 공원 조깅도 꾸준히 하고, 심지어 변화 과정도 기록해요.",
-          "솔직히 예전보다 훨씬 활기차고 자신감도 생겼어요. 이렇게 꾸준히 하는 제가 꽤 뿌듯해요!"
+          "일주일에 서너 번 헬스장 가서 웨이트랑 천국의 계단을 하고, 직전 기록을 넘으려고 폰에 매 세트를 다 기록해요.",
+          "솔직히 예전보다 훨씬 건강하고 활기찬 느낌이에요. 이렇게 꾸준히 하는 제가 꽤 뿌듯해요!"
         ]
       }
     ]
@@ -228,104 +203,96 @@ const OPIC_CLUSTERS = [
     scripts: [
       {
         id: "b1-music",
-        title: "B-1. 취향 & 루틴 (음악·콘서트)",
+        title: "B-1. 음악 취향 & 루틴 (장르 불문 노래 자체)",
         type: "Preference / Routine",
-        tip: "바운디(Vaundy) 소스 · 콘서트 문제일 때 마지막 문장 추가",
-        flow: "음악 애정 선언 → 듣는 일상 → 최애 가수(바운디) → 좋아하는 이유(장르 믹스) → 기분 전환 효과 → 콘서트 연결",
+        tip: "특정 가수 억지로 외울 필요 없음! '가수보다 노래 자체를 즐긴다'는 진짜 취향 그대로!",
+        flow: "매일 음악 들음 → 듣는 상황(걷기·헬스·휴식) → 특정 가수 X·장르 불문 좋은 노래 선호 → 상황별 선곡 → 기분 전환 마무리",
         sentences: [
-          "Honestly, I can't live without music.",
-          "I listen to it pretty much every day—especially when I'm walking, working out, or just chilling in my room.",
-          "My absolute favorite artist is a Japanese singer-songwriter named Vaundy.",
-          "What I love about him is that he doesn't stick to just one genre.",
-          "He mixes pop, rock, and funky beats, so his songs never get boring.",
-          "Whenever I feel tired or stressed, I just put on my earbuds and play his upbeat tracks. It instantly boosts my mood and gives me energy!",
-          "That's why I love going to live concerts, too. Hearing that kind of music live with a huge crowd is on a whole different level compared to listening through earphones."
+          "Honestly, I really love listening to music pretty much every day.",
+          "I always put on my earbuds when I'm walking, working out at the gym, or just relaxing in my room.",
+          "To be honest, I don't really follow one specific singer or band.",
+          "Instead, I just enjoy good songs themselves—no matter the genre!",
+          "Sometimes I listen to upbeat pop or rock when I need energy at the gym, and other times I listen to chill tracks when I want to unwind.",
+          "You know, good music instantly changes my mood. I can't imagine going through my day without my playlist."
         ],
         ko: [
-          "솔직히 저는 음악 없이는 못 살아요.",
-          "거의 매일 듣는데, 특히 걷거나 운동할 때, 아니면 그냥 방에서 쉴 때 자주 들어요.",
-          "제가 제일 좋아하는 아티스트는 바운디라는 일본 싱어송라이터예요.",
-          "그를 좋아하는 이유는 한 가지 장르에만 머물지 않는다는 점이에요.",
-          "팝, 록, 펑키한 비트를 섞어서 노래가 절대 지루하지 않거든요.",
-          "피곤하거나 스트레스받을 때마다 이어폰을 끼고 바운디의 신나는 곡을 틀어요. 그러면 기분이 바로 좋아지고 에너지가 생겨요!",
-          "그래서 라이브 콘서트 가는 것도 좋아해요. 많은 관객과 함께 라이브로 듣는 건 이어폰으로 듣는 것과는 차원이 다르거든요."
+          "솔직히 저는 거의 매일 음악 듣는 걸 정말 좋아해요.",
+          "걷거나 헬스장에서 운동할 때, 아니면 그냥 방에서 쉴 때 항상 이어폰을 껴요.",
+          "사실 특정 가수나 밴드 한 명만 파는 스타일은 아니에요.",
+          "대신 장르에 상관없이 그냥 좋은 노래 자체를 즐겨 들어요!",
+          "헬스장에서 에너지가 필요할 땐 신나는 팝이나 록을 듣고, 푹 쉬고 싶을 땐 잔잔한 곡을 들어요.",
+          "좋은 음악은 기분을 바로 바꿔주잖아요. 제 플레이리스트 없는 하루는 상상이 안 돼요."
         ]
       },
       {
         id: "b1-movie",
-        title: "B-1'. 취향 & 루틴 (영화)",
+        title: "B-1'. 영화 취향 & 루틴 (Dune)",
         type: "Preference / Routine",
-        tip: "SF 영화 Dune + IMAX 극장 관람 루틴",
-        flow: "영화광/장르 선언(SF) → 좋아하는 이유(세계관·영상미, 듄) → 극장 IMAX 선호 → 관람 루틴(팝콘·중앙석) → 몰입/스트레스 해소",
+        tip: "실제 재밌게 본 Dune 중심 · 쉬운 문장으로 압축",
+        flow: "SF 영화 선호(듄) → 이유(거대한 세계관·영상미) → 큰 극장 화면 선호 → 관람 루틴(음료·몰입) → 스트레스 해소 마무리",
         sentences: [
-          "Well, I'm a huge movie buff, and my favorite genre is definitely sci-fi.",
-          "To be honest, I love movies with massive world-building and mind-blowing visuals, like Dune.",
-          "Whenever a big sci-fi movie comes out, I always try to watch it at a movie theater—preferably on an IMAX screen—rather than watching it at home.",
-          "Usually, I grab some popcorn and a drink, sit right in the middle of the theater, and just let myself get completely immersed.",
-          "For two or three hours, I can totally escape reality and forget about all my stress."
+          "Well, I really enjoy watching movies, and I especially love big sci-fi films like Dune.",
+          "To be honest, I like movies with a huge world and amazing visuals.",
+          "Whenever a big movie like that comes out, I prefer watching it on a huge theater screen instead of on a small screen at home.",
+          "Usually, I grab a drink, sit back, and just get completely lost in the story for two or three hours.",
+          "It's a great way to escape reality and relieve stress."
         ],
         ko: [
-          "음, 저는 엄청난 영화광이고 가장 좋아하는 장르는 단연 SF예요.",
-          "솔직히 듄처럼 거대한 세계관과 압도적인 영상미를 가진 영화를 정말 좋아하거든요.",
-          "큰 SF 영화가 개봉할 때마다 집에서 보기보다는 꼭 영화관, 가능하면 아이맥스 관에서 보려고 해요.",
-          "보통 팝콘이랑 음료를 사서 상영관 딱 중앙 자리에 앉아 완전히 몰입해서 봐요.",
-          "두세 시간 동안은 현실에서 완전히 벗어나 스트레스를 다 잊을 수 있어요."
+          "음, 저는 영화 보는 걸 정말 좋아하고, 특히 듄 같은 스케일 큰 SF 영화를 좋아해요.",
+          "솔직히 거대한 세계관과 멋진 영상미를 가진 영화를 좋아하거든요.",
+          "그런 대작 영화가 개봉하면 집의 작은 화면보다는 꼭 영화관 큰 스크린에서 보는 걸 선호해요.",
+          "보통 음료 하나 사서 편하게 앉아 두세 시간 동안 스토리에 완전히 빠져서 봐요.",
+          "현실에서 벗어나 스트레스를 풀기에 정말 좋은 방법이에요."
         ]
       },
       {
         id: "b2-movie-past",
-        title: "B-2 ①. 과거 경험 (Dune IMAX 썰)",
+        title: "B-2 ①. 과거 경험 (Dune 극장 관람 썰)",
         type: "Past Story · 영화용",
-        tip: "감정 표현(my jaw literally dropped, in awe)을 살려 읽으세요",
-        flow: "과거 도입(듄 IMAX) → 혼자 간 이유 → 시작하자마자 충격 → 영상미+사운드 묘사 → 시간 순삭 반전 → 여운·최고 경험 마무리",
+        tip: "짧고 강렬한 과거 시제(started, was, looked, felt) 집중!",
+        flow: "과거 도입(듄 극장) → 시작하자마자 압도됨 → 사막 영상미 + 웅장한 사운드 → 3시간이 30분 같았음 → 최고 영화 마무리",
         sentences: [
-          "Actually, I still vividly remember the day I watched Dune in an IMAX theater.",
-          "I went there by myself on a weekend afternoon because I really wanted to focus on the movie.",
-          "As soon as the movie started, my jaw literally dropped.",
-          "The desert cinematography was breathtaking, and the soundtrack was so powerful that my seat actually vibrated!",
-          "You know what's crazy? It was almost three hours long, but it felt like thirty minutes.",
-          "When the credits rolled, I just sat there for a moment in awe.",
-          "All in all, it was hands-down the best theater experience I've ever had."
+          "Actually, I still vividly remember watching Dune at the movie theater.",
+          "As soon as the movie started, I was completely blown away.",
+          "The desert scenes looked incredible on the huge screen, and the sound was so powerful that I could actually feel it in my seat!",
+          "You know what's crazy? The movie was almost three hours long, but it felt like thirty minutes because I was so into it.",
+          "All in all, it was hands-down one of the best movies I've ever seen in a theater."
         ],
         ko: [
-          "사실 듄을 아이맥스 영화관에서 봤던 날이 아직도 생생하게 기억나요.",
-          "영화에 진짜 집중하고 싶어서 주말 오후에 혼자 갔거든요.",
-          "영화가 시작되자마자 말 그대로 입이 떡 벌어졌어요.",
-          "사막 영상미가 숨 막힐 정도였고, 사운드트랙이 너무 강렬해서 제 좌석이 실제로 진동할 정도였어요!",
-          "신기한 게 뭔지 아세요? 러닝타임이 거의 3시간인데 30분처럼 느껴졌어요.",
-          "엔딩 크레딧이 올라갈 때 감탄에 빠져서 한동안 그냥 자리에 앉아 있었어요.",
-          "전반적으로 제가 겪어본 단연 최고의 영화관 경험이었어요."
+          "사실 영화관에서 듄을 봤던 기억이 아직도 생생해요.",
+          "영화가 시작되자마자 완전히 압도당했거든요.",
+          "큰 스크린에서 사막 장면들이 정말 엄청났고, 사운드가 너무 웅장해서 좌석까지 울리는 게 느껴졌어요!",
+          "신기한 게 뭔지 아세요? 영화가 거의 3시간인데 너무 몰입해서 30분처럼 느껴졌어요.",
+          "전반적으로 제가 영화관에서 본 단연 최고의 영화 중 하나였어요."
         ]
       },
       {
         id: "b2-concert-past",
-        title: "B-2 ②. 과거 경험 (라이브 콘서트 썰)",
-        type: "Past Story · 음악·콘서트용",
-        tip: "현장감 있는 동사(went wild, got literal goosebumps, screamed) 강조",
-        flow: "과거 도입 → 친구와 방문/만원 공연장 → 아티스트 등장·열광 → 떼창 묘사 → 소름·목 쉼 → 전율 마무리",
+        title: "B-2 ②. 콘서트 (미경험 솔직 답변)",
+        type: "Honest Answer · 콘서트용 (IH 정석)",
+        tip: "가본 적 없다고 솔직히 말하고 '대신 유튜브로 보고, 여친과 가보고 싶다'로 풀면 100점!",
+        flow: "솔직 고백(가본 적 없음) → 대신 유튜브 라이브 영상 시청 → 전환(However) → 여자친구와 콘서트/페스티벌 가고 싶음 → 기대감 마무리",
         sentences: [
-          "Actually, I had an unforgettable experience at a live concert a while ago.",
-          "I went to see a live show with my friend, and the venue was completely packed.",
-          "When the artist—like Vaundy—walked onto the stage and started singing his hit song, the entire crowd went wild.",
-          "Everyone was jumping up and down and singing along at the top of their lungs.",
-          "Honestly, I got literal goosebumps! I screamed so much that I almost lost my voice the next day.",
-          "Long story short, it was pure adrenaline, and I'll never forget that electric atmosphere."
+          "Well, to be honest, I've never actually been to a live concert in person before!",
+          "Even though I love listening to good songs every day, I usually just watch live performance clips on YouTube instead of going to a venue.",
+          "However, I really want to go to a big live concert or music festival with my girlfriend sometime soon.",
+          "Seeing the crowd jump up and down and sing along together on YouTube always looks so fun!",
+          "All in all, I think experiencing that live energy in person would be amazing."
         ],
         ko: [
-          "사실 얼마 전에 라이브 콘서트에서 잊지 못할 경험이 있었어요.",
-          "친구랑 공연을 보러 갔는데 공연장이 완전히 꽉 차 있었어요.",
-          "바운디 같은 아티스트가 무대 위로 걸어 나와 히트곡을 부르기 시작하자 관객 전체가 열광했어요.",
-          "다들 방방 뛰면서 목청껏 따라 부르더라고요.",
-          "솔직히 진짜 소름이 돋았어요! 소리를 너무 질러서 다음 날 목소리가 거의 안 나올 뻔했어요.",
-          "짧게 말하면 아드레날린이 폭발하는 시간이었고, 그 짜릿한 분위기를 절대 못 잊을 거예요."
+          "음, 솔직히 말씀드리면 저는 아직 라이브 콘서트에 직접 가본 적이 없어요!",
+          "매일 좋은 노래 듣는 건 좋아하지만, 공연장에 가기보다는 보통 유튜브로 라이브 영상을 보거든요.",
+          "하지만 조만간 여자친구랑 큰 콘서트나 뮤직 페스티벌에 꼭 한번 가보고 싶어요.",
+          "유튜브에서 관객들이 다 같이 뛰고 떼창하는 걸 보면 항상 너무 재밌어 보이더라고요!",
+          "결론적으로 그 라이브 현장의 에너지를 직접 느껴보면 정말 멋질 것 같아요."
         ]
       },
       {
         id: "b3-compare",
-        title: "B-3. 과거 vs 현재 변화 (공통)",
+        title: "B-3. 과거 vs 현재 변화 (음악·영화 공통)",
         type: "Comparison · 음악·영화 공통",
-        tip: "음악/영화 중 출제된 단어만 바꿔서 말하면 100% 재사용",
-        flow: "변화 스위치 → 과거(시간 때우기용 대충 소비) → 전환(However) → 현재(취향 뚜렷: 바운디·듄) → 분위기/경험 중시 마무리",
+        tip: "음악/영화 중 출제된 단어만 바꿔서 100% 재사용",
+        flow: "변화 스위치 → 과거(인기 차트·짧은 영상 시간 때우기) → 전환(However) → 현재(기분별 플리·듄 같은 대작 선호) → 분위기 중시 마무리",
         switches: [
           {
             label: "음악 문제",
@@ -340,19 +307,17 @@ const OPIC_CLUSTERS = [
         ],
         sentences: [
           "{SWITCH}",
-          "Back in the day, I used to just listen to random Top 100 pop songs or watch light comedy movies just to kill time on my phone.",
-          "I didn't really care about the quality or the artists.",
+          "Back in the day, I used to just listen to whatever was on the Top 100 chart or watch random short clips just to kill time.",
           "However, these days, I'm way more selective.",
-          "I like digging deep into artists with unique styles like Vaundy, and for movies, I prefer epic sci-fi films like Dune where the visuals and sound really blow my mind.",
-          "You know, I care a lot more about the whole vibe and experience now."
+          "For music, I build my own playlists with songs that fit my mood, and for movies, I prefer epic sci-fi films like Dune with great visuals and sound.",
+          "You know, I care a lot more about the overall vibe now."
         ],
         ko: [
           "{SWITCH}",
-          "예전에는 그냥 시간 때우려고 폰으로 아무 인기 차트 팝송이나 듣거나 가벼운 코미디 영화를 보곤 했어요.",
-          "퀄리티나 아티스트는 별로 신경 안 썼거든요.",
+          "예전에는 그냥 시간 때우려고 인기 차트에 있는 아무 노래나 듣거나 짧은 영상들을 대충 보곤 했어요.",
           "하지만 요즘은 훨씬 더 까다롭게 골라요.",
-          "바운디처럼 독특한 스타일을 가진 아티스트를 깊게 파고드는 걸 좋아하고, 영화는 듄처럼 영상미와 사운드가 압도적인 대작 SF를 선호해요.",
-          "이제는 전체적인 분위기와 경험 자체를 훨씬 더 중요하게 생각해요."
+          "음악은 제 기분에 맞는 곡들로 직접 플레이리스트를 만들고, 영화는 듄처럼 영상미와 사운드가 훌륭한 대작 SF를 선호해요.",
+          "이제는 전체적인 분위기를 훨씬 더 중요하게 생각해요."
         ]
       }
     ]
@@ -365,73 +330,79 @@ const OPIC_CLUSTERS = [
     scripts: [
       {
         id: "c1-cafe",
-        title: "C-1. 카페 묘사 & 루틴",
+        title: "C-1. 카페 묘사 & 루틴 (혼자 · 아이스티 · 공부)",
         type: "Cafes · 묘사 & 루틴",
-        tip: "단골 카페(아아 + 노트북 코너석) 스토리",
-        flow: "단골 카페 도입 → 인테리어 묘사 → 빈도/메뉴(얼죽아) → 자리/할 일 → 분위기/집중 효과 → 제2의 집 마무리",
+        tip: "서베이 '학생 아니오' 유지: major 대신 'study on my own' 사용!",
+        flow: "혼자 단골 카페 감 → 커피 대신 아이스티 주문 → 구석 자리에서 노트/폰으로 공부 → 방보다 집중 잘 됨 → 마무리",
         sentences: [
-          "Well, I'm a huge fan of going to cafes, and I actually have a favorite go-to spot right near my place.",
-          "It's a super cozy, modern cafe with warm lighting and big windows.",
-          "Usually, I go there two or three times a week in the afternoon. I always order a tall iced Americano—even in the winter!",
-          "Once I get my drink, I grab a corner seat with a power outlet, open my laptop, and focus on my personal projects or read.",
-          "The background music is really chill, and the smell of freshly brewed coffee instantly helps me concentrate.",
-          "Honestly, it's like my second home whenever I need a change of scenery."
+          "Well, to be honest, I usually go to cafes by myself.",
+          "There's a quiet, cozy cafe right near my place, and it's my favorite go-to spot.",
+          "Whenever I go there, I always order a cold iced tea instead of coffee—I just love the sweet and refreshing taste.",
+          "Then, I grab a quiet seat in the corner, take out my notes or phone, and study on my own.",
+          "You know, studying alone in my room can get a little boring, and I easily get distracted.",
+          "So going to a cafe with an iced tea really helps me focus better.",
+          "All in all, it's my favorite spot to get things done and chill at the same time."
         ],
         ko: [
-          "음, 저는 카페 가는 걸 정말 좋아하고 집 바로 근처에 자주 가는 단골 카페가 있어요.",
-          "따뜻한 조명에 큰 창문이 있는 아주 아늑하고 모던한 카페예요.",
-          "보통 일주일에 두세 번 오후에 가는데, 겨울에도 늘 톨 사이즈 아이스 아메리카노를 시켜요!",
-          "음료가 나오면 콘센트가 있는 구석 자리에 앉아서 노트북을 펴고 개인 프로젝트에 집중하거나 책을 읽어요.",
-          "배경 음악이 정말 잔잔하고, 갓 내린 커피 향이 바로 집중할 수 있게 도와주거든요.",
-          "솔직히 기분 전환이 필요할 때마다 찾는 제2의 집 같은 곳이에요."
+          "음, 솔직히 저는 보통 혼자 카페에 가요.",
+          "집 바로 근처에 조용하고 아늑한 카페가 있는데, 제가 제일 자주 가는 단골집이에요.",
+          "거기 갈 때마다 커피 대신 항상 시원한 아이스티를 시켜요. 달달하고 상쾌한 맛을 정말 좋아하거든요.",
+          "그다음엔 구석의 조용한 자리에 앉아서 노트나 폰을 꺼내 혼자 공부해요.",
+          "방에서 혼자 공부하면 좀 지루해지고 쉽게 딴짓하게 되잖아요.",
+          "그래서 카페에서 아이스티 마시면서 하면 집중이 훨씬 잘 돼요.",
+          "전반적으로 할 일도 끝내고 쉬기도 좋은 제가 제일 좋아하는 공간이에요."
         ]
       },
       {
         id: "c2-shopping",
-        title: "C-2. 쇼핑 루틴 & 실수 경험",
+        title: "C-2. 쇼핑 루틴 & 일본 빈티지 가죽재킷 썰",
         type: "Shopping · 루틴 + Past Story",
-        tip: "온라인 러닝화 사이즈 실수 썰 (쇼핑 문제 만능)",
-        flow: "온라인 쇼핑 루틴 → 옷/신발은 오프라인 선호 → 실수 경험 도입 → 러닝화 세일 구매 → 사이즈 미스 발견 → 교환·교훈 마무리",
+        tip: "무신사·여친 옷 선물 + 일본 여행 빈티지 샵 가죽재킷(과거 시제 완벽!)",
+        flow: "오프라인 선호(무신사·여친 옷) → 일본 여행 빈티지 샵 도입 → 가죽재킷 발견 → 입어보니 찰떡 → 고민 없이 바로 구매 → 최애 옷 마무리",
         sentences: [
-          "To be honest, I do most of my shopping online these days—especially for daily necessities or gym gear—because it's super fast and convenient.",
-          "However, when it comes to clothes or shoes, I still prefer going to a shopping mall so I can try them on myself.",
-          "Actually, I had a funny shopping experience a few months ago.",
-          "I ordered a pair of running shoes online because they were on a huge sale.",
-          "I was so excited when the package arrived, but as soon as I tried them on, they were way too tight!",
-          "I realized I had accidentally clicked the wrong size.",
-          "Long story short, I had to request an exchange and wait another week.",
-          "Ever since then, I always double-check the size chart and reviews before hitting the order button!"
+          "Well, I actually enjoy shopping at offline stores these days.",
+          "For example, I sometimes go to a Musinsa store to look around or buy clothes for my girlfriend. It's way better to see the fit and fabric in person.",
+          "Actually, I have a really memorable shopping story from my trip to Japan.",
+          "One day, I was just walking around and randomly walked into a small vintage shop.",
+          "You know what I found? I saw this awesome leather jacket hanging on the rack!",
+          "As soon as I tried it on, it fit me like a glove, and the style was totally my vibe.",
+          "I didn't even hesitate—I just bought it right away!",
+          "Long story short, it's still one of my favorite jackets, and every time I wear it, it reminds me of that trip."
         ],
         ko: [
-          "솔직히 요즘은 빠르고 편리해서 생필품이나 운동용품 같은 쇼핑은 대부분 온라인으로 해요.",
-          "하지만 옷이나 신발은 직접 입어보고 신어볼 수 있게 아직도 쇼핑몰에 가는 걸 선호해요.",
-          "사실 몇 달 전에 웃긴 쇼핑 경험이 하나 있었어요.",
-          "크게 세일하길래 온라인으로 러닝화를 한 켤레 주문했거든요.",
-          "택배가 왔을 때 너무 신났는데, 신어보자마자 발이 너무 꽉 끼는 거예요!",
-          "알고 보니 제가 실수로 사이즈를 잘못 눌렀더라고요.",
-          "짧게 말하면, 교환 신청을 하고 일주일을 더 기다려야 했어요.",
-          "그 뒤로는 주문 버튼을 누르기 전에 항상 사이즈표랑 후기를 두 번씩 확인해요!"
+          "음, 저는 요즘 오프라인 매장에서 쇼핑하는 걸 꽤 즐겨요.",
+          "예를 들어 무신사 매장에 가서 구경하거나 여자친구 옷을 사주기도 해요. 핏이나 소재를 직접 보는 게 훨씬 좋거든요.",
+          "사실 일본 여행 갔을 때 정말 기억에 남는 쇼핑 에피소드가 있어요.",
+          "어느 날 그냥 걸어 다니다가 우연히 작은 빈티지 샵에 들어갔거든요.",
+          "거기서 뭘 찾았는지 아세요? 행거에 걸려 있는 엄청 멋진 가죽 재킷을 발견했어요!",
+          "입어보자마자 딱 내 옷처럼 핏이 맞았고, 스타일도 완전히 제 취향이었어요.",
+          "망설이지도 않고 그냥 바로 샀어요!",
+          "짧게 말하면, 아직도 제가 제일 아끼는 재킷 중 하나고 입을 때마다 그 여행이 떠올라요."
         ]
       },
       {
         id: "c3-staycation",
-        title: "C-3. 집에서 보내는 휴가",
+        title: "C-3. 집에서 보내는 휴가 (유튜브 · 주식)",
         type: "Staycation · 루틴",
-        tip: "클러스터 A(공원), B(Dune, Vaundy) 소스를 자연스럽게 섞어 복습 효과까지!",
-        flow: "집콕 휴가 최고 → 오전(알람 끄고 늦잠) → 낮(배달음식+듄 정주행) → 저녁(공원 산책+바운디) → 가성비·재충전 마무리",
+        tip: "100% 실제 자취방 휴식 루틴(늦잠 + 유튜브 + 주식)",
+        flow: "집콕 휴가 최고 → 알람 끄고 늦잠 → 침대/책상에서 유튜브 + 주식 확인 → 가끔 배달·산책 → 돈 안 들고 100% 충전 마무리",
         sentences: [
           "Honestly, sometimes the best vacation is just staying at home and doing nothing!",
-          "Whenever I take a staycation in my studio apartment, the first thing I do is turn off my alarm and sleep in until noon.",
-          "Then, I order my favorite food—like fried chicken or spicy noodles—and binge-watch sci-fi movies like Dune in bed.",
-          "Later in the evening, if I feel like getting some fresh air, I just take a slow walk at the nearby park while listening to Vaundy.",
-          "You know, traveling is fun, but a staycation costs almost nothing and lets me recharge 100% without any stress or crowds."
+          "Whenever I have a free day in my studio apartment, I turn off my alarm and sleep in.",
+          "Once I wake up, I don't make any big plans.",
+          "I just lie on my bed or sit at my desk, watch YouTube videos, and check my stocks.",
+          "You know, looking at the stock market and watching interesting videos is actually super fun and relaxing for me.",
+          "Sometimes I order good food or take a quick walk outside, too.",
+          "All in all, a staycation costs almost nothing, and it lets me recharge 100% at my own pace."
         ],
         ko: [
           "솔직히 가끔은 그냥 집에 있으면서 아무것도 안 하는 게 최고의 휴가예요!",
-          "원룸에서 홈캉스를 보낼 때 제일 먼저 하는 건 알람을 끄고 정오까지 늦잠 자는 거예요.",
-          "그다음엔 치킨이나 매운 면 요리 같은 좋아하는 음식을 시켜서 침대에서 듄 같은 SF 영화를 정주행해요.",
-          "저녁 무렵에 바깥 바람을 쐬고 싶으면 바운디 노래를 들으면서 근처 공원을 천천히 산책해요.",
-          "여행도 재밌지만, 집에서 쉬면 돈도 거의 안 들고 인파나 스트레스 없이 100% 재충전할 수 있어요."
+          "원룸에서 아무 일정 없는 날이면 알람을 끄고 늦잠을 자요.",
+          "일어나고 나서도 거창한 계획은 안 세워요.",
+          "그냥 침대에 눕거나 책상에 앉아서 유튜브 영상 보고 주식 창을 봐요.",
+          "주식 시장 보고 재밌는 영상 보는 게 저한테는 은근히 정말 재밌고 힐링이거든요.",
+          "가끔 맛있는 걸 시켜 먹거나 잠깐 산책을 나가기도 해요.",
+          "전반적으로 집콕 휴가는 돈도 거의 안 들고 제 페이스대로 100% 재충전할 수 있어요."
         ]
       }
     ]
@@ -446,8 +417,8 @@ const OPIC_CLUSTERS = [
         id: "d1-desc",
         title: "D-1. 묘사 & 루틴 (강릉·부산)",
         type: "Description · 국내여행·해변 1타 2피",
-        tip: "첫 1문장 스위치만 교체하면 국내여행·해변 모두 커버!",
-        flow: "주제 스위치 → 강릉·부산 공통점 → 강릉 묘사(동해·커피거리) → 부산 묘사(해운대·광안리 야경) → 해변 루틴(맨발 산책·해산물)",
+        tip: "첫 1문장 스위치만 교체! 안목 커피거리 + 회 + 호텔 휴식",
+        flow: "주제 스위치 → 두 도시 공통점(바다·음식) → 강릉(동해·안목 커피거리) → 해변 루틴(회·산책·호텔 휴식) → 마무리",
         switches: [
           {
             label: "국내 여행 문제",
@@ -456,76 +427,70 @@ const OPIC_CLUSTERS = [
           },
           {
             label: "해변 문제",
-            text: "Whenever I want to see the ocean, I love going to the beaches in Busan or Gangneung.",
-            ko: "바다가 보고 싶을 때마다 저는 부산이나 강릉 해변에 가는 걸 좋아해요."
+            text: "Whenever I want to see the ocean, I love going to the beaches in Gangneung or Busan.",
+            ko: "바다가 보고 싶을 때마다 저는 강릉이나 부산 해변에 가는 걸 좋아해요."
           }
         ],
         sentences: [
           "{SWITCH}",
-          "Both cities are famous for their stunning beaches and amazing food.",
-          "In Gangneung, the East Sea is super clear and blue, and there's a famous coffee street right along the beach where you can drink coffee with an ocean view.",
-          "And in Busan, places like Haeundae and Gwangalli Beach have an incredible city skyline right next to the ocean—especially at night when the bridge lights up!",
-          "Usually, when I visit the beach, I don't even have to swim.",
-          "I just love walking barefoot along the sand, listening to the sound of the waves, and eating fresh seafood at a nearby restaurant. It instantly clears my mind."
+          "Both cities are famous for their beautiful beaches and amazing seafood.",
+          "In Gangneung, the East Sea is super clear and blue, and there's the famous Anmok Coffee Street right along the beach where you can drink coffee with an ocean view.",
+          "Usually, when I visit the beach, I love eating fresh sashimi, walking along the sand, and just relaxing at a nice hotel.",
+          "Listening to the sound of the waves instantly clears my mind."
         ],
         ko: [
           "{SWITCH}",
-          "두 도시 모두 멋진 해변과 맛있는 음식으로 유명해요.",
-          "강릉은 동해 바다가 정말 맑고 푸르고, 해변 바로 옆에 유명한 커피거리가 있어서 바다를 보며 커피를 마실 수 있어요.",
-          "그리고 부산은 해운대나 광안리 해변 바로 옆에 멋진 도시 스카이라인이 펼쳐져 있는데, 특히 밤에 대교 조명이 켜질 때 정말 예뻐요!",
-          "보통 바다에 가면 굳이 수영은 안 해도 괜찮아요.",
-          "그냥 모래사장을 맨발로 걷고 파도 소리를 들으면서 근처 식당에서 신선한 해산물을 먹는 걸 좋아해요. 머리가 바로 맑아지거든요."
+          "두 도시 모두 아름다운 해변과 맛있는 해산물로 유명해요.",
+          "강릉은 동해 바다가 정말 맑고 푸르고, 해변 바로 옆에 유명한 안목 커피거리가 있어서 바다를 보며 커피를 마실 수 있어요.",
+          "보통 바다에 가면 신선한 회를 먹고, 모래사장을 걷고, 좋은 호텔에서 편하게 쉬는 걸 좋아해요.",
+          "파도 소리를 듣고 있으면 머리가 바로 맑아지거든요."
         ]
       },
       {
         id: "d2-past",
-        title: "D-2. 기억에 남는 바다 여행 썰",
+        title: "D-2. 기억에 남는 강릉 여행 썰 (여자친구·별·회·수영장)",
         type: "Past Story · 국내여행·해변 공통",
-        tip: "갑자기 폭우 → 오션뷰 카페 대피 → 오히려 최고의 추억(반전 구조)",
-        flow: "과거 도입(부산 KTX) → 초반 화창/해산물 → 위기(갑자기 폭우·우산 없음) → 오션뷰 카페 대피 → 반전(창밖 빗소리·최고의 순간) → 마무리",
+        tip: "100% 실제 강릉 추억! 안목 커피거리 → 호텔 수영장 → 회 → 밤바다 돗자리 별 구경",
+        flow: "여친과 강릉 여행 도입 → 안목 커피거리 커피 → 호텔 수영장·저녁 회 → 하이라이트(밤바다 돗자리 펴고 별 구경) → 완벽 마무리",
         sentences: [
-          "Actually, I have an unforgettable memory from a trip to Busan with my friends.",
-          "We took the KTX train early in the morning and arrived right around lunchtime.",
-          "At first, the weather was gorgeous, so we walked along the beach, took tons of photos, and ate some amazing local seafood.",
-          "You know what happened in the afternoon? Out of nowhere, it started pouring rain!",
-          "We didn't have umbrellas, so we ran into a random ocean-view cafe completely soaked.",
-          "Surprisingly, that turned out to be the highlight of the trip.",
-          "Sitting by the window with warm coffee, watching the rain hit the ocean, and laughing about how soaked we were—it was pure magic.",
-          "Long story short, even though our plans got ruined by the rain, it ended up being one of the best trips of my life."
+          "Actually, I have an unforgettable memory from a trip to Gangneung with my girlfriend.",
+          "First, we went to the famous Anmok Coffee Street and drank coffee while looking at the ocean.",
+          "We also swam at our hotel pool and ate some amazing fresh sashimi for dinner.",
+          "You know what the best part was? At night, we laid a mat out on the beach, lay down together, and watched the stars in the sky while listening to the waves!",
+          "It was so peaceful and romantic.",
+          "Long story short, everything about that trip was perfect—good food, the ocean, and the stars.",
+          "All in all, it's still one of my favorite trips ever."
         ],
         ko: [
-          "사실 친구들과 부산 여행 갔을 때 잊지 못할 추억이 하나 있어요.",
-          "이른 아침에 KTX를 타고 점심시간 딱 맞춰 도착했어요.",
-          "처음엔 날씨가 너무 좋아서 해변을 걷고 사진도 엄청 찍고 맛있는 현지 해산물도 먹었어요.",
-          "그런데 오후에 무슨 일이 있었는지 아세요? 갑자기 폭우가 쏟아지기 시작한 거예요!",
-          "우산이 없어서 흠뻑 젖은 채로 아무 오션뷰 카페에나 뛰어 들어갔어요.",
-          "놀랍게도 그게 여행의 하이라이트가 됐어요.",
-          "따뜻한 커피를 들고 창가에 앉아 바다에 비 내리는 걸 보면서, 다 젖은 모습에 웃던 그 순간이 정말 마법 같았어요.",
-          "짧게 말하면, 비 때문에 계획은 망쳤지만 결국 제 인생 최고의 여행 중 하나가 됐죠."
+          "사실 여자친구랑 강릉 여행 갔을 때 잊지 못할 추억이 있어요.",
+          "먼저 유명한 안목 커피거리에 가서 바다를 보면서 커피를 마셨어요.",
+          "호텔 수영장에서 수영도 하고, 저녁에는 정말 맛있는 신선한 회도 먹었어요.",
+          "제일 좋았던 게 뭔지 아세요? 밤에 해변에 돗자리를 펴고 같이 누워서 파도 소리를 들으며 하늘의 별을 봤어요!",
+          "정말 평화롭고 로맨틱했어요.",
+          "짧게 말하면, 맛있는 음식, 바다, 별까지 그 여행의 모든 게 완벽했어요.",
+          "전반적으로 아직도 제가 제일 좋아하는 여행 중 하나예요."
         ]
       },
       {
         id: "d3-compare",
         title: "D-3. 과거 vs 현재 여행 스타일",
         type: "Comparison · used to 활용",
-        tip: "빡빡한 가족 패키지 스타일 → 여유로운 슬로우 트립 대비",
-        flow: "변화 선언 → 과거(가족·빡빡한 일정·사진만 찍고 지침) → 전환(However) → 현재(여유로운 슬로우 트립) → 만족도 상승 마무리",
+        tip: "과거(가족·빡빡한 관광) → 현재(여친과 강릉·부산 느긋한 힐링 여행)",
+        flow: "변화 선언 → 과거(가족·빡빡한 일정·사진 찍다 지침) → 전환(However) → 현재(여친과 수영장·회·커피 여유 여행) → 만족 마무리",
         sentences: [
           "Well, my travel style has changed a lot compared to when I was younger.",
           "Back in the day, I used to travel mostly with my family, and we always followed a super tight schedule—rushing from one tourist spot to another just to take pictures.",
           "By the time we got home, I was honestly even more exhausted!",
-          "However, these days, I prefer slow, chill trips to places like Gangneung or Busan.",
-          "I don't plan every single hour anymore.",
-          "I just pick one or two good restaurants, walk along the beach, and enjoy the vibe at my own pace.",
+          "However, these days, I prefer slow, chill trips with my girlfriend to places like Gangneung or Busan.",
+          "We don't pack every single hour anymore—we just swim at the hotel, eat good sashimi, drink coffee by the beach, and enjoy the vibe.",
           "To be honest, I enjoy traveling way more now."
         ],
         ko: [
           "음, 제 여행 스타일은 어렸을 때와 비교해서 정말 많이 바뀌었어요.",
           "예전에는 주로 가족이랑 여행을 다녔는데, 사진 찍으려고 관광지 이곳저곳을 뛰어다니는 엄청 빡빡한 일정을 따랐거든요.",
           "집에 돌아올 때쯤이면 솔직히 더 지쳐 있었어요!",
-          "하지만 요즘은 강릉이나 부산 같은 곳으로 느긋하고 여유롭게 가는 여행을 선호해요.",
-          "더 이상 매시간 단위로 계획을 짜지 않아요.",
-          "그냥 맛집 한두 군데만 고르고 해변을 걸으면서 제 페이스대로 분위기를 즐겨요.",
+          "하지만 요즘은 여자친구랑 강릉이나 부산 같은 곳으로 느긋하고 여유롭게 가는 여행을 선호해요.",
+          "더 이상 매시간 꽉 채워 계획하지 않고, 그냥 호텔에서 수영하고 맛있는 회 먹고 해변에서 커피 마시며 분위기를 즐겨요.",
           "솔직히 지금이 여행을 훨씬 더 재밌게 즐기고 있어요."
         ]
       }
