@@ -31,7 +31,8 @@ const OPIC_PAST_VERBS = [
   "was", "were", "weighed", "felt", "decided", "started", "wanted", "kept",
   "ended up", "saw", "used to", "ate", "stayed up", "went", "looked",
   "walked into", "tried", "fit", "didn't", "bought", "drank", "swam",
-  "laid", "lay", "watched", "followed"
+  "laid", "lay", "watched", "followed", "had", "ordered", "arrived",
+  "sent", "needed", "called", "explained", "asked", "learned", "lost"
 ];
 
 const OPIC_CLUSTERS = [
@@ -492,6 +493,236 @@ const OPIC_CLUSTERS = [
           "하지만 요즘은 여자친구랑 강릉이나 부산 같은 곳으로 느긋하고 여유롭게 가는 여행을 선호해요.",
           "더 이상 매시간 꽉 채워 계획하지 않고, 그냥 호텔에서 수영하고 맛있는 회 먹고 해변에서 커피 마시며 분위기를 즐겨요.",
           "솔직히 지금이 여행을 훨씬 더 재밌게 즐기고 있어요."
+        ]
+      }
+    ]
+  },
+  {
+    id: "roleplay",
+    name: "롤플레이 (11~13번)",
+    badge: "3개 만능틀",
+    topics: "질문하기 · 문제해결 · 유사경험",
+    scripts: [
+      {
+        id: "rp1-ask",
+        title: "RP-1. 11번 — 질문하기 만능 틀 (3~4개 질문)",
+        type: "Roleplay Q11 · 전화/지인 문의",
+        tip: "스위치 1문장만 교체! 시간/일정 → 가격/할인 → 준비물 → 교통편 4콤보로 어떤 주제든 돌파!",
+        flow: "스위치(상황 설명) → 시작시간·소요시간 → 비용·사전예약 할인 → 준비물 여부 → 대중교통 길안내 → 감사 마무리",
+        switches: [
+          {
+            label: "매장·시설 문의",
+            text: "Hi, I'm calling to get some information about the place because I'm planning to visit this weekend.",
+            ko: "안녕하세요, 이번 주말에 방문할 계획이라 정보를 좀 여쭤보려고 전화드렸어요."
+          },
+          {
+            label: "친구·지인 문의",
+            text: "Hey, it's me! I heard you're planning a trip soon, and I have a few quick questions about it.",
+            ko: "안녕, 나야! 너 곧 여행 계획 중이라고 들었는데, 몇 가지 간단히 물어볼 게 있어서 연락했어."
+          }
+        ],
+        sentences: [
+          "{SWITCH}",
+          "First of all, could you tell me what time it starts and how long it usually takes?",
+          "I want to make sure it fits my schedule.",
+          "Second, how much does it cost, and are there any discounts if I book in advance?",
+          "Also, is there anything special I need to bring with me, or is everything provided there?",
+          "Oh, and one last thing—what's the easiest way to get there by public transportation?",
+          "Thanks a lot for your help! I'll talk to you soon. Bye!"
+        ],
+        ko: [
+          "{SWITCH}",
+          "먼저, 몇 시에 시작하고 보통 얼마나 걸리는지 알려주실 수 있나요?",
+          "제 일정에 맞는지 확인하고 싶어서요.",
+          "두 번째로, 비용은 얼마이고 미리 예약하면 할인이 있나요?",
+          "그리고 제가 따로 챙겨가야 할 특별한 준비물이 있나요, 아니면 거기서 다 제공되나요?",
+          "아, 마지막으로 하나만 더요—대중교통으로 가는 가장 편한 방법이 뭔가요?",
+          "도와주셔서 정말 감사합니다! 곧 다시 연락드릴게요. 안녕히 계세요!"
+        ]
+      },
+      {
+        id: "rp2-problem",
+        title: "RP-2. 12번 — 문제 발생 & 대안 제시",
+        type: "Roleplay Q12 · 사과 + 대안 2개",
+        tip: "IH 핵심: 사과 → 이유 간단 설명 → 대안 2개 제시(일정 변경 OR 비용 부담) → 답장 요청!",
+        flow: "스위치(사과·문제발생) → 해결 노력했지만 불가 → 대안 1(다음 주말로 변경) → 대안 2(교체/추가비용 부담) → 재사과·마무리",
+        switches: [
+          {
+            label: "예약·구매 문제",
+            text: "Hi, I'm calling about my reservation for this weekend. I'm really sorry, but something unexpected just came up, so I can't make it on time.",
+            ko: "안녕하세요, 이번 주말 예약 건으로 전화드렸어요. 정말 죄송한데 갑자기 예상치 못한 일이 생겨서 제시간에 못 갈 것 같아요."
+          },
+          {
+            label: "친구 약속·물건 파손",
+            text: "Hey, I'm so sorry to tell you this, but I have a little problem. Something unexpected just happened, and I feel terrible about it.",
+            ko: "야, 이런 말 해서 정말 미안한데 작은 문제가 생겼어. 갑자기 예상치 못한 일이 벌어져서 너무 미안해."
+          }
+        ],
+        sentences: [
+          "{SWITCH}",
+          "To be honest, I really tried to work things out, but there's just no way I can fix it right away.",
+          "So, I was wondering if we could try one of these options.",
+          "First, would it be possible to reschedule it to next weekend instead?",
+          "Or, if that doesn't work, I can just pay for a replacement or cover the extra cost myself.",
+          "Again, I'm super sorry for the trouble.",
+          "Please let me know which option works best for you, and I'll take care of it right away!"
+        ],
+        ko: [
+          "{SWITCH}",
+          "솔직히 어떻게든 해결해 보려고 정말 노력했는데, 당장 바로 고칠 방법이 없네요.",
+          "그래서 이 방법들 중 하나를 선택해 볼 수 있을지 여쭤보려고요.",
+          "먼저, 대신 다음 주말로 일정을 변경하는 게 가능할까요?",
+          "아니면 그게 안 된다면, 제가 직접 교체 비용이나 추가 비용을 부담할게요.",
+          "불편을 드려 다시 한번 정말 죄송합니다.",
+          "어떤 방법이 제일 괜찮으실지 알려주시면 바로 처리할게요!"
+        ]
+      },
+      {
+        id: "rp3-past",
+        title: "RP-3. 13번 — 비슷한 문제 해결 경험 (오배송 썰)",
+        type: "Roleplay Q13 · Past Story 만능",
+        tip: "과거 시제(ordered/arrived/sent/called/explained/asked/learned) 집중! 어떤 13번에도 재활용 가능!",
+        flow: "유사 경험 도입 → 여행 전 재킷 주문·사이즈 오배송 → 당황 대신 고객센터 연락 → 대안 제시(빠른 교환/환불) → 다음날 해결 → 교훈 마무리",
+        sentences: [
+          "Actually, I had a pretty similar problem a few months ago.",
+          "Back then, I ordered a jacket online before a trip, but when the package arrived, they sent me the wrong size!",
+          "I was really stressed out because I needed it by the weekend.",
+          "However, instead of panicking, I called customer service right away and politely explained the situation.",
+          "I asked if they could send the right size by express delivery or give me a quick refund so I could buy one offline.",
+          "Long story short, the staff was super helpful and sent the correct size the very next day.",
+          "All in all, I learned that staying calm and asking clearly for solutions always works best."
+        ],
+        ko: [
+          "사실 몇 달 전에 꽤 비슷한 문제를 겪은 적이 있어요.",
+          "그때 여행 가기 전에 온라인으로 재킷을 주문했는데, 택배가 도착해 보니 잘못된 사이즈를 보낸 거예요!",
+          "주말까지 꼭 필요했기 때문에 정말 스트레스를 많이 받았어요.",
+          "하지만 당황하는 대신 바로 고객센터에 전화해서 상황을 정중하게 설명했어요.",
+          "맞는 사이즈를 빠른 배송으로 보내주시거나, 오프라인에서 살 수 있게 빠르게 환불해 주실 수 있는지 여쭤봤죠.",
+          "짧게 말하면, 직원분이 정말 친절하게 도와주셔서 바로 다음 날 맞는 사이즈를 보내주셨어요.",
+          "전반적으로 침착하게 명확한 해결책을 요청하는 게 항상 제일 잘 통한다는 걸 배웠어요."
+        ]
+      }
+    ]
+  },
+  {
+    id: "unexpected",
+    name: "빈출 돌발 5주제",
+    badge: "5개 주제",
+    topics: "은행 · 재활용 · 건강 · 명절 · 교통",
+    scripts: [
+      {
+        id: "u1-bank",
+        title: "U-1. 은행 (모바일 뱅킹 중심)",
+        type: "돌발 · 약 1분",
+        tip: "오프라인 은행 거의 안 감 → 모바일 앱 10초 송금·월세 납부 → 카드/서류 때만 오전 방문",
+        flow: "요즘 은행 직접 안 감 → 모바일 앱(송금·월세·잔액 10초 컷) → 예외적 방문(카드·서류, 오전 방문) → 편리함 마무리",
+        sentences: [
+          "Well, to be honest, I rarely visit a bank in person these days.",
+          "Almost everything I need to do—like transferring money, paying my monthly rent, or checking my balance—is super easy on my mobile banking app.",
+          "It literally takes less than ten seconds on my phone, you know?",
+          "However, I still go to a local bank branch once in a while, usually when I need to get a new card or handle some official paperwork.",
+          "When I do go, I try to visit in the morning so I don't have to wait in a long line.",
+          "All in all, mobile banking has made my life way more convenient, and I can't imagine going back to the old way."
+        ],
+        ko: [
+          "음, 솔직히 요즘은 은행에 직접 가는 일이 거의 없어요.",
+          "돈을 보내거나 월세를 내거나 잔액을 확인하는 등 제가 해야 할 거의 모든 일이 모바일 뱅킹 앱에서 엄청 쉽거든요.",
+          "폰으로 말 그대로 10초도 안 걸리잖아요.",
+          "하지만 가끔씩 동네 은행 지점에 가긴 해요. 보통 새 카드를 발급받거나 공식 서류를 처리해야 할 때요.",
+          "직접 갈 때는 긴 줄을 기다리지 않으려고 오전에 방문하려고 해요.",
+          "전반적으로 모바일 뱅킹 덕분에 생활이 훨씬 편해졌고, 예전 방식으로 돌아가는 건 상상이 안 돼요."
+        ]
+      },
+      {
+        id: "u2-recycle",
+        title: "U-2. 재활용 (천안 자취방 분리수거)",
+        type: "돌발 · 약 1분",
+        tip: "천안 원룸 자취 현실 그대로! 플라스틱·캔·종이·음식물 분리 + 물로 헹구고 라벨 제거",
+        flow: "천안 원룸 자취 도입 → 한국 분리수거 규칙(4종 분류) → 배달용기·페트병 세척·라벨 제거 → 주 2회 건물 앞 배출 → 번거롭지만 깔끔·환경 마무리",
+        sentences: [
+          "Well, since I live alone in a studio apartment in Cheonan, I try to recycle properly every week.",
+          "In Korea, the recycling rules are pretty strict, you know, so I separate my trash into plastic, cans, paper, and food waste.",
+          "Before I throw away plastic bottles or delivery containers, I always rinse them out with water and take off the labels.",
+          "Usually, I collect everything in separate bags in my room and take them out to the recycling area in front of my building a couple of times a week.",
+          "To be honest, it can be a little annoying sometimes, but it keeps my small studio clean and it's good for the environment, too."
+        ],
+        ko: [
+          "음, 저는 천안의 원룸에서 혼자 살고 있어서 매주 분리수거를 제대로 하려고 노력해요.",
+          "한국은 분리수거 규칙이 꽤 엄격하잖아요. 그래서 쓰레기를 플라스틱, 캔, 종이, 음식물 쓰레기로 나눠서 버려요.",
+          "페트병이나 배달 용기를 버리기 전에는 항상 물로 헹구고 라벨을 떼어내요.",
+          "보통 방에 봉투를 나눠서 모아뒀다가 일주일에 두어 번 건물 앞 분리수거장에 내놓아요.",
+          "솔직히 가끔 좀 귀찮을 때도 있지만, 작은 원룸도 깔끔하게 유지되고 환경에도 좋으니까요."
+        ]
+      },
+      {
+        id: "u3-health",
+        title: "U-3. 건강 (운동 · 식단 · 수면 7h+)",
+        type: "돌발 · 클러스터 A 연계",
+        tip: "클러스터 A(헬스·천국의계단·15kg 감량)를 그대로 재활용 + 단백질 식단 & 수면 7시간 추가!",
+        flow: "건강 최우선 선언 → 주 3~4회 웨이트·천국의 계단 → 단백질 위주 클린 식단 → 수면 7시간 이상 → 15kg 감량 언급·자신감 마무리",
+        sentences: [
+          "Honestly, staying healthy is one of my biggest priorities these days.",
+          "First of all, I work out at the gym three or four times a week, doing weight training and cardio like the StairMaster.",
+          "On top of that, I try to eat clean with plenty of protein instead of ordering junk food all the time.",
+          "Another big thing for me is sleep.",
+          "I always try to get at least seven hours of sleep every night, because when I don't sleep enough, I have zero energy the next day.",
+          "You know, I actually lost over fifteen kilograms last year by sticking to these habits.",
+          "All in all, taking care of my health makes me feel way more confident and energetic."
+        ],
+        ko: [
+          "솔직히 요즘 저한테 건강을 유지하는 건 가장 큰 우선순위 중 하나예요.",
+          "먼저 일주일에 서너 번 헬스장에 가서 웨이트 트레이닝이랑 천국의 계단 같은 유산소를 해요.",
+          "게다가 매번 정크푸드를 시켜 먹는 대신 단백질이 풍부한 깔끔한 식단을 먹으려고 노력해요.",
+          "저한테 또 하나 중요한 건 수면이에요.",
+          "잠이 부족하면 다음 날 에너지가 아예 없어서, 매일 밤 최소 7시간은 자려고 항상 노력해요.",
+          "사실 작년에 이런 습관들을 꾸준히 지켜서 15kg 넘게 감량했거든요.",
+          "전반적으로 건강을 챙기니까 훨씬 자신감도 생기고 활력이 넘쳐요."
+        ]
+      },
+      {
+        id: "u4-holiday",
+        title: "U-4. 명절 (설날 · 추석 본가 방문)",
+        type: "돌발 · 약 1분",
+        tip: "천안 자취 → 본가 방문 → 전·갈비·떡국 먹방 → 가족 수다·TV 휴식 (학생 언급 없이 깔끔!)",
+        flow: "설날·추석 기대됨 → 천안 자취방 떠나 본가 방문 → 전통 음식(전·갈비·떡국) → 거실 수다·TV → 자취 생활 중 따뜻한 재충전 마무리",
+        sentences: [
+          "Well, in Korea, the two biggest holidays are Seollal and Chuseok, and I always look forward to them.",
+          "Usually, I take a break from my studio in Cheonan and go back to my parents' house to spend time with my family.",
+          "As soon as I get there, we eat tons of amazing traditional food like jeon, galbi, and rice cake soup.",
+          "After eating, we just sit around in the living room, catch up on each other's lives, and watch TV together.",
+          "You know, living alone can get a little quiet sometimes, so going home for the holidays is always super warm and comforting.",
+          "All in all, it's the best time to eat well and recharge!"
+        ],
+        ko: [
+          "음, 한국에서 가장 큰 두 명절은 설날과 추석인데, 저는 항상 명절이 기다려져요.",
+          "보통 천안 자취방에서 잠시 벗어나 부모님 댁에 가서 가족들과 시간을 보내요.",
+          "도착하자마자 전, 갈비, 떡국 같은 맛있는 전통 음식을 엄청 많이 먹어요.",
+          "밥을 먹은 뒤에는 그냥 거실에 둘러앉아서 그동안 어떻게 지냈는지 얘기도 나누고 같이 TV도 봐요.",
+          "혼자 살다 보면 가끔 좀 적적할 때가 있는데, 명절에 집에 가면 항상 정말 따뜻하고 편안해요.",
+          "전반적으로 잘 먹고 재충전하기에 최고의 시간이에요!"
+        ]
+      },
+      {
+        id: "u5-transport",
+        title: "U-5. 교통 (대중교통 · 버스 · KTX)",
+        type: "돌발 · 약 1분",
+        tip: "차 없음 → 천안 내 도보/버스 + 본가·여친 여행 KTX/시외버스 → 한국 대중교통 장점(깨끗·저렴·정시·앱)",
+        flow: "차 없이 대중교통 이용 → 천안(도보·버스) / 본가·여행(KTX·시외버스) → 장점(깨끗·저렴·정시성) → 스마트폰 도착시간 앱 → 스트레스 없는 이동 마무리",
+        sentences: [
+          "Well, to be honest, I don't have a car, so I rely on public transportation pretty much everywhere I go.",
+          "When I'm just moving around Cheonan, I usually walk or take the local bus.",
+          "Whenever I visit my parents or go on a trip with my girlfriend, I take the KTX train or an intercity bus.",
+          "My favorite thing about public transportation in Korea is that it's super clean, affordable, and always on time.",
+          "On top of that, I can check the exact arrival time on my phone app, so I rarely waste time waiting at the bus stop.",
+          "Overall, getting around without a car is super easy and stress-free here."
+        ],
+        ko: [
+          "음, 솔직히 저는 차가 없어서 어딜 가든 거의 대중교통에 의존해요.",
+          "천안 안에서 움직일 때는 보통 걷거나 시내버스를 타요.",
+          "부모님 댁에 가거나 여자친구랑 여행 갈 때는 KTX 기차나 시외버스를 이용하고요.",
+          "한국 대중교통에서 제일 마음에 드는 건 정말 깨끗하고, 저렴하고, 항상 제시간에 온다는 거예요.",
+          "게다가 스마트폰 앱으로 정확한 도착 시간을 확인할 수 있어서 버스 정류장에서 기다리며 시간 낭비할 일이 거의 없어요.",
+          "전반적으로 여기선 차 없이 이동하는 게 엄청 쉽고 스트레스도 없어요."
         ]
       }
     ]
